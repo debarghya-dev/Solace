@@ -13,6 +13,21 @@ const nextConfig: NextConfig = {
       static: 300,
     },
   },
+  async rewrites() {
+    return {
+      // Photos are normally served straight from /public/images.
+      // If that folder is missing (e.g. dropped by a ZIP export), fall back to the
+      // embedded copies in src/lib/embedded-images.ts so images never break.
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [
+        {
+          source: "/images/:name",
+          destination: "/embedded-images/:name",
+        },
+      ],
+    };
+  },
   async headers() {
     return [
       {
